@@ -140,7 +140,10 @@ pub struct EditorConfig {
     /// Extra arguments to pass to the editor.
     ///
     /// These are appended to the command after opensesame's positioning arguments.
-    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Vec::is_empty")
+    )]
     pub args: Vec<String>,
 }
 
@@ -269,7 +272,7 @@ mod tests {
         let config = EditorConfig::default();
         assert!(config.editor.is_none());
         assert!(config.editor_kind.is_none());
-        assert!(config.args.is_empty());
+        assert_eq!(config.args, Vec::<String>::new());
         assert!(config.is_empty());
     }
 
@@ -346,7 +349,7 @@ mod serde_tests {
 
         assert_eq!(config.editor.as_deref(), Some("code"));
         assert!(config.editor_kind.is_none());
-        assert!(config.args.is_empty());
+        assert_eq!(config.args, Vec::<String>::new());
     }
 
     #[test]

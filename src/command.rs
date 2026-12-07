@@ -56,9 +56,7 @@ fn build_args(
         | EditorKind::VsCodeInsiders
         | EditorKind::VSCodium
         | EditorKind::Cursor
-        | EditorKind::Windsurf => {
-            build_vscode_args(&file_str, line, column, wait)
-        }
+        | EditorKind::Windsurf => build_vscode_args(&file_str, line, column, wait),
 
         // Vim family: vim +call\ cursor(line,col) file
         EditorKind::Vim | EditorKind::NeoVim | EditorKind::Vi | EditorKind::GVim => {
@@ -71,34 +69,22 @@ fn build_args(
         }
 
         // Sublime Text: subl file:line:column [--wait]
-        EditorKind::Sublime => {
-            build_sublime_args(&file_str, line, column, wait)
-        }
+        EditorKind::Sublime => build_sublime_args(&file_str, line, column, wait),
 
         // Zed: zed file:line:column [--wait]
-        EditorKind::Zed => {
-            build_zed_args(&file_str, line, column, wait)
-        }
+        EditorKind::Zed => build_zed_args(&file_str, line, column, wait),
 
         // Helix: hx file:line:column
-        EditorKind::Helix => {
-            build_helix_args(&file_str, line, column)
-        }
+        EditorKind::Helix => build_helix_args(&file_str, line, column),
 
         // Nano: nano +line,col file
-        EditorKind::Nano => {
-            build_nano_args(&file_str, line, column)
-        }
+        EditorKind::Nano => build_nano_args(&file_str, line, column),
 
         // TextMate: mate --line line file [--wait]
-        EditorKind::TextMate => {
-            build_textmate_args(&file_str, line, wait)
-        }
+        EditorKind::TextMate => build_textmate_args(&file_str, line, wait),
 
         // Notepad++: notepad++ -nLINE -cCOL file
-        EditorKind::NotepadPlusPlus => {
-            build_notepadpp_args(&file_str, line, column)
-        }
+        EditorKind::NotepadPlusPlus => build_notepadpp_args(&file_str, line, column),
 
         // JetBrains IDEs: idea file:line [--wait]
         EditorKind::IntelliJ
@@ -110,24 +96,16 @@ fn build_args(
         | EditorKind::CLion
         | EditorKind::Rider
         | EditorKind::DataGrip
-        | EditorKind::AndroidStudio => {
-            build_jetbrains_args(&file_str, line, wait)
-        }
+        | EditorKind::AndroidStudio => build_jetbrains_args(&file_str, line, wait),
 
         // Xcode: xed --line LINE file
-        EditorKind::Xcode => {
-            build_xcode_args(&file_str, line, wait)
-        }
+        EditorKind::Xcode => build_xcode_args(&file_str, line, wait),
 
         // Kate: kate --line LINE --column COL file
-        EditorKind::Kate => {
-            build_kate_args(&file_str, line, column)
-        }
+        EditorKind::Kate => build_kate_args(&file_str, line, column),
 
         // Atom (deprecated but still used): atom file:line:column [--wait]
-        EditorKind::Atom => {
-            build_atom_args(&file_str, line, column, wait)
-        }
+        EditorKind::Atom => build_atom_args(&file_str, line, column, wait),
 
         // Notepad (Windows): no line/column support
         EditorKind::Notepad => {
@@ -142,7 +120,12 @@ fn build_args(
 }
 
 /// VS Code family: `code -g file:line:column [--wait]`
-fn build_vscode_args(file: &str, line: Option<u32>, column: Option<u32>, wait: bool) -> Vec<String> {
+fn build_vscode_args(
+    file: &str,
+    line: Option<u32>,
+    column: Option<u32>,
+    wait: bool,
+) -> Vec<String> {
     let mut args = Vec::new();
 
     // Use --goto flag for line:column positioning
@@ -196,7 +179,12 @@ fn build_emacs_args(file: &str, line: Option<u32>, column: Option<u32>, wait: bo
 }
 
 /// Sublime Text: `subl file:line:column [--wait]`
-fn build_sublime_args(file: &str, line: Option<u32>, column: Option<u32>, wait: bool) -> Vec<String> {
+fn build_sublime_args(
+    file: &str,
+    line: Option<u32>,
+    column: Option<u32>,
+    wait: bool,
+) -> Vec<String> {
     let mut args = Vec::new();
 
     let position = match (line, column) {

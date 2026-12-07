@@ -6,9 +6,9 @@
 use std::path::{Path, PathBuf};
 
 use crate::command::build_command;
-use crate::config::{EditorConfig, ResolveFrom, DEFAULT_RESOLVE_ORDER, ENV_ONLY_RESOLVE_ORDER};
+use crate::config::{DEFAULT_RESOLVE_ORDER, ENV_ONLY_RESOLVE_ORDER, EditorConfig, ResolveFrom};
 use crate::detect::{
-    detect_editor, find_editor, find_editor_by_kind, resolve_editor_with_order, DetectedEditor,
+    DetectedEditor, detect_editor, find_editor, find_editor_by_kind, resolve_editor_with_order,
 };
 use crate::error::{Error, Result};
 
@@ -333,7 +333,10 @@ impl EditorKind {
 
     /// Returns `true` if this editor runs in the terminal (requires TTY).
     pub const fn is_terminal_editor(&self) -> bool {
-        matches!(self, Self::Vim | Self::NeoVim | Self::Vi | Self::Nano | Self::Emacs | Self::Helix)
+        matches!(
+            self,
+            Self::Vim | Self::NeoVim | Self::Vi | Self::Nano | Self::Emacs | Self::Helix
+        )
     }
 
     /// Returns `true` if this editor supports column positioning.
@@ -816,9 +819,15 @@ mod tests {
         assert_eq!(EditorKind::from_binary("nano"), EditorKind::Nano);
         assert_eq!(EditorKind::from_binary("cursor"), EditorKind::Cursor);
         assert_eq!(EditorKind::from_binary("windsurf"), EditorKind::Windsurf);
-        assert_eq!(EditorKind::from_binary("notepad++"), EditorKind::NotepadPlusPlus);
+        assert_eq!(
+            EditorKind::from_binary("notepad++"),
+            EditorKind::NotepadPlusPlus
+        );
         assert_eq!(EditorKind::from_binary("idea"), EditorKind::IntelliJ);
-        assert_eq!(EditorKind::from_binary("unknown-editor"), EditorKind::Unknown);
+        assert_eq!(
+            EditorKind::from_binary("unknown-editor"),
+            EditorKind::Unknown
+        );
     }
 
     #[test]
@@ -852,17 +861,10 @@ mod tests {
 
     #[test]
     fn test_builder_invalid_position() {
-        let result = Editor::builder()
-            .file("test.rs")
-            .line(0)
-            .open();
+        let result = Editor::builder().file("test.rs").line(0).open();
         assert!(matches!(result, Err(Error::InvalidPosition)));
 
-        let result = Editor::builder()
-            .file("test.rs")
-            .line(1)
-            .column(0)
-            .open();
+        let result = Editor::builder().file("test.rs").line(1).column(0).open();
         assert!(matches!(result, Err(Error::InvalidPosition)));
     }
 
@@ -924,9 +926,7 @@ mod tests {
     #[test]
     fn test_builder_with_config_stores_config() {
         let config = EditorConfig::with_editor("nvim");
-        let builder = Editor::builder()
-            .file("test.rs")
-            .with_config(config);
+        let builder = Editor::builder().file("test.rs").with_config(config);
 
         assert_eq!(builder.configs.len(), 1);
         assert_eq!(builder.configs[0].editor.as_deref(), Some("nvim"));

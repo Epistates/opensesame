@@ -9,7 +9,6 @@ license = "MIT"
 keywords = ["editor", "open", "file", "line", "column"]
 categories = ["command-line-utilities", "development-tools", "os"]
 repository = "https://github.com/epistates/opensesame"
-homepage = "https://github.com/epistates/opensesame"
 documentation = "https://docs.rs/opensesame"
 readme = "README.md"
 
