@@ -14,27 +14,22 @@ use crate::error::{Error, Result};
 /// 2. Traditional terminal editors (nvim, vim, emacs)
 /// 3. Simple editors (nano)
 const FALLBACK_EDITORS: &[&str] = &[
-    "code",      // VS Code
-    "cursor",    // Cursor
-    "windsurf",  // Windsurf
-    "zed",       // Zed
-    "nvim",      // NeoVim
-    "vim",       // Vim
-    "hx",        // Helix
-    "emacs",     // Emacs
-    "subl",      // Sublime Text
-    "nano",      // Nano
-    "vi",        // Vi (last resort)
+    "code",     // VS Code
+    "cursor",   // Cursor
+    "windsurf", // Windsurf
+    "zed",      // Zed
+    "nvim",     // NeoVim
+    "vim",      // Vim
+    "hx",       // Helix
+    "emacs",    // Emacs
+    "subl",     // Sublime Text
+    "nano",     // Nano
+    "vi",       // Vi (last resort)
 ];
 
 /// Windows-specific fallback editors.
 #[cfg(windows)]
-const WINDOWS_FALLBACK_EDITORS: &[&str] = &[
-    "code.cmd",
-    "cursor.cmd",
-    "notepad++",
-    "notepad",
-];
+const WINDOWS_FALLBACK_EDITORS: &[&str] = &["code.cmd", "cursor.cmd", "notepad++", "notepad"];
 
 /// Detects the user's preferred editor.
 ///

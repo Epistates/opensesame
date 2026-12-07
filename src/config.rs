@@ -140,7 +140,10 @@ pub struct EditorConfig {
     /// Extra arguments to pass to the editor.
     ///
     /// These are appended to the command after opensesame's positioning arguments.
-    #[cfg_attr(feature = "serde", serde(default, skip_serializing_if = "Vec::is_empty"))]
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Vec::is_empty")
+    )]
     pub args: Vec<String>,
 }
 

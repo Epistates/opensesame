@@ -127,20 +127,26 @@ mod tests {
     #[test]
     fn test_error_predicates() {
         assert!(Error::NoEditorFound.is_editor_not_found());
-        assert!(Error::EditorNotFound {
-            binary: "vim".to_string()
-        }
-        .is_editor_not_found());
+        assert!(
+            Error::EditorNotFound {
+                binary: "vim".to_string()
+            }
+            .is_editor_not_found()
+        );
 
-        assert!(Error::FileNotFound {
-            path: PathBuf::from("/tmp/test.txt")
-        }
-        .is_file_not_found());
+        assert!(
+            Error::FileNotFound {
+                path: PathBuf::from("/tmp/test.txt")
+            }
+            .is_file_not_found()
+        );
 
-        assert!(Error::InvalidConfig {
-            message: "test error".to_string()
-        }
-        .is_invalid_config());
+        assert!(
+            Error::InvalidConfig {
+                message: "test error".to_string()
+            }
+            .is_invalid_config()
+        );
     }
 
     #[test]

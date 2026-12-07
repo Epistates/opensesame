@@ -140,7 +140,7 @@ mod editor;
 mod error;
 
 pub use config::{
-    EditorConfig, EditorKindConfig, ResolveFrom, DEFAULT_RESOLVE_ORDER, ENV_ONLY_RESOLVE_ORDER,
+    DEFAULT_RESOLVE_ORDER, ENV_ONLY_RESOLVE_ORDER, EditorConfig, EditorKindConfig, ResolveFrom,
 };
 pub use editor::{Editor, EditorBuilder, EditorKind};
 pub use error::{Error, Result};
